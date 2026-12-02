@@ -1,0 +1,22 @@
+=== BONUS B1: CONFIDENCE THRESHOLD ABLATION ===
+| Case                 | Field          | Extracted Value   |   Confidence | Reason              | At threshold=0.70   |
+|----------------------|----------------|-------------------|--------------|---------------------|---------------------|
+| High-conf explicit   | location       | Quy Nhơn          |         0.92 | location_assertion  | PASS (>=0.70)       |
+| High-conf explicit   | favorite_drink | cà phê đen        |         0.92 | drink_pref          | PASS (>=0.70)       |
+| Low-conf hedged      | location       | Vũng Tàu          |         0.45 | location_correction | BLOCKED (<0.70)     |
+| Low-conf hedged      | favorite_drink | trà xanh          |         0.45 | drink_pref          | BLOCKED (<0.70)     |
+| High-conf correction | location       | Đà Lạt            |         0.97 | location_correction | PASS (>=0.70)       |
+
+|   Threshold | Persisted location   | Persisted drink   |   User.md bytes | Cross-session recall answer                                                           |
+|-------------|----------------------|-------------------|-----------------|---------------------------------------------------------------------------------------|
+|         0.4 | Vũng Tàu             | trà xanh          |             135 | Theo hồ sơ hiện tại của bạn, Nơi ở hiện tại: Vũng Tàu; Đồ uống yêu thích: trà xanh.   |
+|         0.7 | Quy Nhơn             | cà phê đen        |             138 | Theo hồ sơ hiện tại của bạn, Nơi ở hiện tại: Quy Nhơn; Đồ uống yêu thích: cà phê đen. |
+
+=== BONUS B2: CONTROLLED MEMORY DECAY SIMULATION ===
+| Timeline   |   Retained |   Decayed | Decayed Fields                            | Scores (name/loc/pet)   | User.md bytes   |
+|------------|------------|-----------|-------------------------------------------|-------------------------|-----------------|
+| Day 0      |          5 |         0 | -                                         | 0.92 / 1.00 / 1.00      | 288 -> 288      |
+| Day 30     |          5 |         0 | -                                         | 0.92 / 0.93 / 0.54      | 288 -> 288      |
+| Day 60     |          5 |         0 | -                                         | 0.92 / 0.98 / 0.27      | 288 -> 288      |
+| Day 90     |          2 |         3 | favorite_drink, pet, profession           | 0.92 / 0.49 / 0.13      | 288 -> 110      |
+| Day 120    |          1 |         4 | favorite_drink, location, pet, profession | 0.92 / 0.25 / 0.07      | 288 -> 62       |

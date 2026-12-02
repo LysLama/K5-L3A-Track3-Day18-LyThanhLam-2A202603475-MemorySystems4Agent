@@ -1,0 +1,17 @@
+=== BONUS B3: LIVE MODE vs OFFLINE MODE COMPARISON ===
+Provider: openai (OpenAI-compatible endpoint, credentials & URL redacted)
+Model:    @cf/meta/llama-3.3-70b-instruct-fp8-fast
+Live enabled via load_config(): True
+
+| Agent (Mode)       |   Agent tokens only |   Prompt tokens processed |   Cross-session recall |   Response quality |   Memory growth (bytes) |   Compactions | Wall time   |
+|--------------------|---------------------|---------------------------|------------------------|--------------------|-------------------------|---------------|-------------|
+| Baseline (Offline) |                 233 |                       248 |                      0 |                1.5 |                       0 |             0 | 0.00s       |
+| Advanced (Offline) |                 237 |                       720 |                      1 |                5   |                     324 |             0 | 0.03s       |
+| Baseline (Live)    |                 308 |                      1082 |                      0 |                1.5 |                       0 |             0 | 11.52s      |
+| Advanced (Live)    |                 227 |                      2318 |                      1 |                5   |                     324 |             0 | 7.72s       |
+
+### Sample Cross-Session Responses (Fresh Thread after Correction + Noise)
+- **Baseline (Offline)** (turn prompt_tokens=10): Mình chưa có thông tin đó trong phiên trò chuyện hiện tại vì Baseline không lưu bộ nhớ giữa các phiên.
+- **Advanced (Offline)** (turn prompt_tokens=80): Theo hồ sơ hiện tại của bạn, Nơi ở hiện tại: Huế; Nghề nghiệp hiện tại: MLOps engineer.
+- **Baseline (Live)** (turn prompt_tokens=113): Tôi không có thông tin về vị trí và nghề nghiệp của bạn vì tôi không lưu bộ nhớ qua phiên.
+- **Advanced (Live)** (turn prompt_tokens=245): Mình đang ở Huế và làm nghề MLOps engineer.
